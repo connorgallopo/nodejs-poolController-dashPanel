@@ -250,3 +250,23 @@ export async function putCircuitGroup(values: unknown): Promise<unknown> {
 export async function deleteCircuitGroup(values: unknown): Promise<unknown> {
   return deleteJson('/config/circuitGroup', values);
 }
+
+// Pumps config — closes M5b. Pumps come in many flavors (VS / VSF / VF /
+// dual-speed / single-speed / relay-only / dose) and the legacy widget at
+// scripts/config/pumps.js drives every field off `pumpType` metadata
+// (hasAddress, hasBody, maxCircuits, maxRelays, minSpeed, etc). The React
+// port lands a real form for variable-speed pumps and falls back to a
+// schema-aware shell for less common types — callers can still rename and
+// reassign body/address there, but RPM tables and relay routing stay on the
+// legacy page until a follow-up milestone takes them on.
+export async function fetchPumpOptions(): Promise<unknown> {
+  return getJson('/config/options/pumps');
+}
+
+export async function putPump(values: unknown): Promise<unknown> {
+  return putJson('/config/pump', values);
+}
+
+export async function deletePump(values: unknown): Promise<unknown> {
+  return deleteJson('/config/pump', values);
+}
