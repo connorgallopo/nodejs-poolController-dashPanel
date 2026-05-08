@@ -1,6 +1,6 @@
 import { Card } from '@/components/ui/card';
 import { Switch } from '@/components/ui/switch';
-import { noop } from '@/lib/noop';
+import { useLightPowerMutation } from '@/lib/mutations';
 import type { Circuit } from '@/lib/schemas';
 
 interface LightControlProps {
@@ -19,10 +19,16 @@ function readThemeLabel(theme: unknown): string | undefined {
   return desc ?? name;
 }
 
-// Single light tile. The palette icon (color picker) sits in
+// Single light tile. The palette icon (color picker) lives in
 // LightColorPicker; this component covers on/off plus the active theme.
+// Toggling fires the same circuit-setState path as a regular circuit.
 export function LightControl({ data, onToggle }: LightControlProps) {
+  const mutation = useLightPowerMutation();
   const themeLabel = readThemeLabel(data.lightingTheme);
+  const handleToggle = (next: boolean) => {
+    if (onToggle) onToggle(next);
+    else mutation.mutate({ id: data.id, isOn: next });
+  };
   return (
     <Card className="flex flex-row items-center justify-between p-3">
       <div>
@@ -31,7 +37,7 @@ export function LightControl({ data, onToggle }: LightControlProps) {
       </div>
       <Switch
         checked={data.isOn ?? false}
-        onCheckedChange={onToggle ?? noop}
+        onCheckedChange={handleToggle}
         aria-label={`Toggle ${data.name ?? 'light'}`}
       />
     </Card>

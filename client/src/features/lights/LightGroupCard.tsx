@@ -1,6 +1,6 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Switch } from '@/components/ui/switch';
-import { noop } from '@/lib/noop';
+import { useLightGroupMutation } from '@/lib/mutations';
 import type { LightGroup } from '@/lib/schemas';
 
 interface LightGroupCardProps {
@@ -10,15 +10,20 @@ interface LightGroupCardProps {
 
 // Light group — IntelliBrite groups, IntelliCenter color groups, and the
 // AquaLink WaterColors macros all flow through this card. The active
-// theme is shown but editing it lives in a dedicated theme picker (M4).
+// theme is shown but editing it lives in a dedicated theme picker (M5a).
 export function LightGroupCard({ data, onToggle }: LightGroupCardProps) {
+  const mutation = useLightGroupMutation();
+  const handleToggle = (next: boolean) => {
+    if (onToggle) onToggle(next);
+    else mutation.mutate({ id: data.id, isOn: next });
+  };
   return (
     <Card>
       <CardHeader className="flex flex-row items-center justify-between">
         <CardTitle className="text-sm">{data.name ?? `Light Group ${data.id}`}</CardTitle>
         <Switch
           checked={data.isOn ?? false}
-          onCheckedChange={onToggle ?? noop}
+          onCheckedChange={handleToggle}
           aria-label={`Toggle ${data.name ?? 'light group'}`}
         />
       </CardHeader>
