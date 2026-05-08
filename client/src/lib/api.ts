@@ -193,3 +193,29 @@ export async function putChemDoserConfig(values: unknown): Promise<unknown> {
 export async function deleteChemDoserConfig(values: unknown): Promise<unknown> {
   return deleteJson('/config/chemDoser', values);
 }
+
+// Controller hardware config — panel/model selection, expansion modules,
+// RS485 ports, REM/IF interfaces, and Anslq25 mock controller. The legacy
+// scripts/config/controller.js is 88KB of jQuery widgets; we split it into
+// React sub-tabs and only the most-trafficked editor (controllerType) is
+// fully wired in M5b.2. The other fetchers ship as stubs so the placeholder
+// sub-tabs can be replaced without touching surrounding plumbing.
+export async function fetchControllerTypeOptions(): Promise<unknown> {
+  return getJson('/config/options/controllerType');
+}
+
+export async function putControllerType(values: unknown): Promise<unknown> {
+  return putJson('/config/controllerType', values);
+}
+
+export async function fetchRS485Options(): Promise<unknown> {
+  return getJson('/config/options/rs485');
+}
+
+export async function fetchAppInterfaces(): Promise<unknown> {
+  return getJson('/app/options/interfaces');
+}
+
+export async function fetchVirtualEquipmentOptions(): Promise<unknown> {
+  return getJson('/config/virtualEquipment');
+}
