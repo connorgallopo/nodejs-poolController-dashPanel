@@ -1,0 +1,39 @@
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { GeneralConfigPanel } from '@/features/config/GeneralConfigPanel';
+import { BodiesConfigPanel } from '@/features/config/BodiesConfigPanel';
+import { HeatersConfigPanel } from '@/features/config/HeatersConfigPanel';
+import { ValvesConfigPanel } from '@/features/config/ValvesConfigPanel';
+import { SchedulesConfigPanel } from '@/features/config/SchedulesConfigPanel';
+
+// Configuration sheet body. The trigger lives in <AppHeader>; this component
+// just renders the tab strip and the active panel. Each panel owns its own
+// data fetching so switching tabs is cheap and we never block on a parent
+// query.
+export function ConfigRoute() {
+  return (
+    <Tabs defaultValue="general" className="h-full">
+      <TabsList className="flex w-full flex-wrap">
+        <TabsTrigger value="general">General</TabsTrigger>
+        <TabsTrigger value="bodies">Bodies</TabsTrigger>
+        <TabsTrigger value="heaters">Heaters</TabsTrigger>
+        <TabsTrigger value="valves">Valves</TabsTrigger>
+        <TabsTrigger value="schedules">Schedules</TabsTrigger>
+      </TabsList>
+      <TabsContent value="general" className="space-y-4 pt-2">
+        <GeneralConfigPanel />
+      </TabsContent>
+      <TabsContent value="bodies" className="space-y-4 pt-2">
+        <BodiesConfigPanel />
+      </TabsContent>
+      <TabsContent value="heaters" className="space-y-4 pt-2">
+        <HeatersConfigPanel />
+      </TabsContent>
+      <TabsContent value="valves" className="space-y-4 pt-2">
+        <ValvesConfigPanel />
+      </TabsContent>
+      <TabsContent value="schedules" className="space-y-4 pt-2">
+        <SchedulesConfigPanel />
+      </TabsContent>
+    </Tabs>
+  );
+}
