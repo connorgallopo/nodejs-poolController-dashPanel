@@ -13,7 +13,7 @@ export default tseslint.config([
     languageOptions: {
       ecmaVersion: 2022,
       parserOptions: {
-        project: './client/tsconfig.json',
+        project: './tsconfig.json',
         tsconfigRootDir: import.meta.dirname,
       },
     },
