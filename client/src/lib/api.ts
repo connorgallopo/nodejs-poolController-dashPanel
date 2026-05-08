@@ -219,3 +219,34 @@ export async function fetchAppInterfaces(): Promise<unknown> {
 export async function fetchVirtualEquipmentOptions(): Promise<unknown> {
   return getJson('/config/virtualEquipment');
 }
+
+// Circuits config — covers aux circuits and circuit groups. The legacy
+// scripts/config/circuits.js is 54KB of jQuery and bundles five separate
+// concerns (circuits, features, circuit groups, light groups, custom names).
+// The React port lands as a phased effort: M5b.3 ships circuits + circuit
+// groups so users can name/edit them and manage group composition; the
+// remaining sub-tabs continue to live on the legacy page until a follow-up
+// milestone takes them on.
+export async function fetchCircuitOptions(): Promise<unknown> {
+  return getJson('/config/options/circuits');
+}
+
+export async function putCircuit(values: unknown): Promise<unknown> {
+  return putJson('/config/circuit', values);
+}
+
+export async function deleteCircuit(values: unknown): Promise<unknown> {
+  return deleteJson('/config/circuit', values);
+}
+
+export async function fetchCircuitGroupOptions(): Promise<unknown> {
+  return getJson('/config/options/circuitGroups');
+}
+
+export async function putCircuitGroup(values: unknown): Promise<unknown> {
+  return putJson('/config/circuitGroup', values);
+}
+
+export async function deleteCircuitGroup(values: unknown): Promise<unknown> {
+  return deleteJson('/config/circuitGroup', values);
+}
