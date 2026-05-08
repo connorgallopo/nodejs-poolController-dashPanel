@@ -5,33 +5,32 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Button } from '@/components/ui/button';
+import { getStoredTheme, setStoredTheme, useStoredTheme } from '@/lib/localStorage';
 
-export interface ThemeOption {
-  id: string;
-  label: string;
-}
+const OPTIONS: Array<{ id: 'light' | 'dark'; label: string }> = [
+  { id: 'light', label: 'Light' },
+  { id: 'dark', label: 'Dark' },
+];
 
-interface ThemePickerProps {
-  themes: ThemeOption[];
-  current: string;
-  onSelect: (themeId: string) => void;
-}
+// Theme switcher — collapsed from ~12 SCSS themes to a curated light/dark
+// pair (per spec §6.1 M5a). Reads/writes through the localStorage hooks so
+// ThemeProvider picks up changes immediately.
+export function ThemePicker() {
+  const stored = useStoredTheme();
+  const current = stored ?? getStoredTheme() ?? 'light';
+  const active = OPTIONS.find((option) => option.id === current);
 
-// Theme switcher dropdown. The legacy app had ~12 SCSS themes; M4 will
-// reduce that to a smaller curated set and wire it through ThemeProvider.
-export function ThemePicker({ themes, current, onSelect }: ThemePickerProps) {
-  const active = themes.find((theme) => theme.id === current);
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="outline" size="sm">
+        <Button variant="outline" size="sm" aria-label="Theme">
           {active?.label ?? 'Theme'}
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
-        {themes.map((theme) => (
-          <DropdownMenuItem key={theme.id} onSelect={() => onSelect(theme.id)}>
-            {theme.label}
+        {OPTIONS.map((option) => (
+          <DropdownMenuItem key={option.id} onSelect={() => setStoredTheme(option.id)}>
+            {option.label}
           </DropdownMenuItem>
         ))}
       </DropdownMenuContent>
