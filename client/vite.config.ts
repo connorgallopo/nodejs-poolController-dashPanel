@@ -1,4 +1,5 @@
 import { defineConfig } from 'vitest/config';
+import type { PluginOption } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import * as path from 'node:path';
@@ -14,7 +15,7 @@ export default defineConfig({
       babel: { plugins: [['babel-plugin-react-compiler', ReactCompilerConfig]] },
     }),
     tailwindcss(),
-    visualizer({ filename: 'dist/stats.html', gzipSize: true, open: false }),
+    visualizer({ filename: 'dist/stats.html', gzipSize: true, open: false }) as PluginOption,
   ],
   resolve: {
     alias: { '@': path.resolve(__dirname, 'src') },
