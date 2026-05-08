@@ -1,0 +1,411 @@
+{
+  "_meta": {
+    "description": "Representative Socket.IO event payloads for the dashPanel client. Derived from static analysis of njsPC source (controller/State.ts, controller/Equipment.ts) and dashPanel client subscription handlers (scripts/dashboard.js). Field types reflect what the existing client reads; not every optional field is present in every emission. Refine from live captures during M2.",
+    "_sources": {
+      "njsPC_state": "/Users/connorgallopo/dev/personal/nodejs-poolController/controller/State.ts",
+      "njsPC_equipment": "/Users/connorgallopo/dev/personal/nodejs-poolController/controller/Equipment.ts",
+      "njsPC_relay": "/Users/connorgallopo/dev/personal/nodejs-poolController/web/Server.ts",
+      "dashpanel_relay": "server/relay/relayRoute.ts:103-118",
+      "dashpanel_client": "scripts/dashboard.js:294-548"
+    }
+  },
+
+  "controller": {
+    "_note": "EquipmentState.getExtended() — emitted on initial sock connect (Server.ts:632) and on every State.ts:285 dirty flush. Also routed through emitToClients via emitData when EquipmentState changes.",
+    "controllerType": "intellicenter",
+    "name": "njsPC",
+    "model": "i10PS",
+    "single": false,
+    "shared": true,
+    "dual": false,
+    "maxValves": 26,
+    "maxCircuits": 40,
+    "maxFeatures": 32,
+    "maxBodies": 4,
+    "maxSchedules": 100,
+    "maxPumps": 16,
+    "maxHeaters": 16,
+    "maxCircuitGroups": 16,
+    "maxLightGroups": 16,
+    "messages": [],
+    "pluginAddress": 33,
+    "registration": { "status": 1 },
+    "softwareVersion": "1.047",
+    "bootLoaderVersion": "0.040"
+  },
+
+  "body": {
+    "_note": "BodyTempState.emitData() — State.ts:1779. Body data is the persistent body record, not the temperature snapshot.",
+    "id": 1,
+    "name": "Pool",
+    "type": { "val": 0, "name": "pool", "desc": "Pool" },
+    "circuit": 6,
+    "isOn": false,
+    "temp": 78,
+    "setPoint": 86,
+    "heatMode": { "val": 0, "name": "off", "desc": "Off" },
+    "heatStatus": { "val": 0, "name": "off", "desc": "Off" },
+    "heaterOptions": { "total": 1, "gas": 1, "solar": 0, "heatpump": 0, "ultratemp": 0, "hybrid": 0, "mastertemp": 0, "maxetherm": 0, "hpump": 0 }
+  },
+
+  "circuit": {
+    "_note": "CircuitState — State.ts:2050. Emitted via emitData('circuit', ...) on every state change.",
+    "id": 6,
+    "name": "Pool",
+    "nameId": 72,
+    "action": { "val": 0, "name": "ready", "desc": "Ready" },
+    "type": { "val": 12, "name": "pool", "desc": "Pool" },
+    "priority": "manual",
+    "showInFeatures": false,
+    "isOn": true,
+    "isActive": true,
+    "level": 0,
+    "color": null,
+    "lightingTheme": null,
+    "commStatus": { "val": 0, "name": "ok", "desc": "Ok" },
+    "scheduled": false,
+    "startTime": "2026-05-08T14:30:00.000-0500",
+    "endTime": null,
+    "freezeProtect": false,
+    "startDelay": false,
+    "stopDelay": false,
+    "lockoutOn": false,
+    "lockoutOff": false,
+    "manualPriorityActive": false
+  },
+
+  "feature": {
+    "_note": "FeatureState — State.ts:1945. Mirrors circuit shape (implements ICircuitState).",
+    "id": 1,
+    "name": "Cleaner",
+    "nameId": 12,
+    "type": { "val": 1, "name": "generic", "desc": "Generic" },
+    "isOn": false,
+    "isActive": true,
+    "showInFeatures": true,
+    "freezeProtect": false
+  },
+
+  "circuitGroup": {
+    "_note": "CircuitGroupState — State.ts:1531. Group of circuits toggled together.",
+    "id": 1,
+    "name": "Spa Mode",
+    "type": { "val": 2, "name": "circuit", "desc": "Circuit" },
+    "isOn": false,
+    "isActive": true,
+    "action": { "val": 0, "name": "ready", "desc": "Ready" },
+    "circuits": [
+      { "id": 1, "circuit": 1, "desiredState": 1, "lightingTheme": null }
+    ]
+  },
+
+  "lightGroup": {
+    "_note": "LightGroupState — State.ts:1614. Implements ICircuitGroupState + ICircuitState.",
+    "id": 1,
+    "name": "Pool Lights",
+    "type": { "val": 3, "name": "intellibrite", "desc": "IntelliBrite" },
+    "isOn": false,
+    "isActive": true,
+    "action": { "val": 0, "name": "ready", "desc": "Ready" },
+    "lightingTheme": { "val": 0, "name": "white", "desc": "White" },
+    "circuits": [
+      { "id": 1, "circuit": 7, "color": { "val": 0, "name": "white" }, "swimDelay": 1, "position": 1 }
+    ]
+  },
+
+  "intellibrite": {
+    "_note": "IntelliBrite light command state — emitted as part of lightGroup id=0 special case. Client subscribes via picLightSettings[data-circuitid=0].",
+    "id": 0,
+    "action": { "val": 0, "name": "ready", "desc": "Ready" },
+    "lightingTheme": { "val": 0, "name": "white", "desc": "White" }
+  },
+
+  "pump": {
+    "_note": "PumpState — State.ts:1001. Pump telemetry.",
+    "id": 1,
+    "name": "Filter Pump",
+    "type": { "val": 4, "name": "vsf", "desc": "Intelliflo VSF" },
+    "rpm": 1500,
+    "watts": 250,
+    "flow": 30,
+    "mode": 1,
+    "driveState": 2,
+    "command": 1,
+    "status": { "val": 1, "name": "ok", "desc": "Ok" },
+    "ppc": 0,
+    "time": 12345,
+    "isActive": true
+  },
+
+  "pumpExt": {
+    "_note": "Extended pump data — emitted from boards (e.g. SystemBoard.ts:2027). Same shape as pump with extra circuits[].",
+    "id": 1,
+    "name": "Filter Pump",
+    "rpm": 1500,
+    "watts": 250,
+    "flow": 30,
+    "circuits": [
+      { "id": 1, "circuit": 6, "speed": 1500, "flow": 30, "units": { "val": 0, "name": "rpm" } }
+    ]
+  },
+
+  "valve": {
+    "_note": "ValveState — State.ts:2160.",
+    "id": 1,
+    "name": "Intake",
+    "circuit": 1,
+    "type": { "val": 0, "name": "twoway" },
+    "isDiverted": false,
+    "isVirtual": false,
+    "isActive": true
+  },
+
+  "chlorinator": {
+    "_note": "ChlorinatorState — State.ts:2257. SWG status.",
+    "id": 1,
+    "name": "Pool Chlorinator",
+    "type": { "val": 1, "name": "intellichlor" },
+    "currentOutput": 50,
+    "targetOutput": 50,
+    "saltLevel": 3200,
+    "saltRequired": 0,
+    "status": { "val": 0, "name": "ok", "desc": "Ok" },
+    "superChlor": false,
+    "superChlorHours": 0,
+    "superChlorRemaining": 0,
+    "body": { "val": 0, "name": "pool", "desc": "Pool" },
+    "isActive": true
+  },
+
+  "chemController": {
+    "_note": "ChemControllerState.getExtended() — State.ts:2724. IntelliChem or REM Chem controller.",
+    "id": 1,
+    "name": "IntelliChem",
+    "type": { "val": 2, "name": "intellichem" },
+    "address": 144,
+    "body": { "val": 0, "name": "pool" },
+    "isActive": true,
+    "ph": {
+      "level": 7.6,
+      "setpoint": 7.5,
+      "demand": 0,
+      "tank": { "level": 6, "capacity": 6, "units": { "val": 1, "name": "gal" } },
+      "pump": { "isDosing": false, "type": "Peristaltic", "ratedFlow": 0 },
+      "dailyVolumeDosed": 0,
+      "doseHistory": [],
+      "_note": "ChemicalState — chemicalPh.ts; full state on chemController, not separate event"
+    },
+    "orp": {
+      "level": 720,
+      "setpoint": 700,
+      "demand": 0,
+      "useChlorinator": true,
+      "probe": { "level": 720, "saturationIndex": 0, "tempCompensation": false }
+    },
+    "saturationIndex": -0.1,
+    "alkalinity": 110,
+    "calciumHardness": 250,
+    "cyanuricAcid": 30,
+    "borates": 0,
+    "warnings": {},
+    "alarms": {},
+    "status": { "val": 1, "name": "ok", "desc": "Ok" }
+  },
+
+  "chemDoser": {
+    "_note": "ChemDoserState — State.ts:2504. Standalone chemical doser.",
+    "id": 1,
+    "name": "Acid Doser",
+    "type": { "val": 1, "name": "acid" },
+    "isActive": true,
+    "isDosing": false,
+    "level": 0,
+    "setpoint": 0,
+    "tank": { "level": 5, "capacity": 6 },
+    "pump": { "isDosing": false, "type": "Peristaltic", "ratedFlow": 0 },
+    "doseHistory": [],
+    "status": { "val": 1, "name": "ok", "desc": "Ok" }
+  },
+
+  "chemicalDose": {
+    "_note": "ChemicalDoseState — emitted from State.ts:2673 / 2691 / 2998 / 3014 inside setImmediate. Append-to-history semantics. Used by chemCalibrateStatus when method === 'calibration'.",
+    "id": 1,
+    "chem": "ph",
+    "type": "Peristaltic",
+    "method": "auto",
+    "status": "current",
+    "start": "2026-05-08T14:30:00.000-0500",
+    "end": null,
+    "volume": 100,
+    "volumeDosed": 25,
+    "volumeRemaining": 75,
+    "time": 60000,
+    "timeDosed": 15,
+    "timeRemaining": 45,
+    "_isManual": false
+  },
+
+  "heater": {
+    "_note": "HeaterState — State.ts:1862. Client logs only currently (scripts/dashboard.js:504).",
+    "id": 1,
+    "name": "Gas Heater",
+    "type": { "val": 1, "name": "gas", "desc": "Gas" },
+    "isOn": false,
+    "bodyId": 1,
+    "isActive": true,
+    "startTempDelta": 0
+  },
+
+  "schedule": {
+    "_note": "ScheduleState — State.ts:1375.",
+    "id": 1,
+    "circuit": 6,
+    "startTime": 480,
+    "endTime": 1080,
+    "scheduleType": { "val": 0, "name": "runonce" },
+    "scheduleDays": { "val": 127, "days": [{ "val": 1, "name": "mon" }] },
+    "heatSource": { "val": 0, "name": "off" },
+    "heatSetpoint": 86,
+    "coolSetpoint": null,
+    "isActive": true,
+    "isOn": false,
+    "startDate": "2026-05-08",
+    "display": "08:00 - 18:00 Pool"
+  },
+
+  "equipment": {
+    "_note": "EquipmentState.getExtended() — also emitted under name 'controller'. The client uses 'equipment' to set body[data-controllertype] and dashboard[data-controllertype].",
+    "controllerType": "intellicenter",
+    "name": "njsPC",
+    "model": "i10PS",
+    "softwareVersion": "1.047",
+    "bootLoaderVersion": "0.040"
+  },
+
+  "equipmentMessage": {
+    "_note": "Single message append. Client only logs (scripts/dashboard.js:328). Severity-encoded code per State.ts:875 docs.",
+    "id": 1,
+    "code": "EQ:0:1",
+    "category": "EQ",
+    "eqid": 0,
+    "messageId": 1,
+    "severity": "info",
+    "message": "Equipment ready",
+    "createdAt": "2026-05-08T14:30:00.000-0500"
+  },
+
+  "sysmessages": {
+    "_note": "Full EquipmentMessages array — emitted from State.ts:911/933/940 via emitToClients('sysmessages', this.get(true)). Client iterates picSysMessages.dataBind. ARRAY shape.",
+    "_shape": "Array<EquipmentMessage>",
+    "_example": [
+      { "id": 1, "code": "EQ:0:1", "severity": "info", "message": "Equipment ready" }
+    ]
+  },
+
+  "delays": {
+    "_note": "Lockouts.serialize() — Lockouts.ts:546. System delay/lockout state.",
+    "valveDelay": false,
+    "heaterStartupDelay": false,
+    "heaterCooldownDelay": false,
+    "cleanerStartDelay": false,
+    "cleanerSolarDelay": false,
+    "delayTime": 0,
+    "active": []
+  },
+
+  "config": {
+    "_note": "Config-changed signal. Client only logs (scripts/dashboard.js:402). In M2 this triggers broad query invalidation.",
+    "_shape": "varies — typically a small object signaling which config section changed",
+    "lastUpdated": "2026-05-08T14:30:00.000-0500"
+  },
+
+  "panelMode": {
+    "_note": "Panel mode change — NixieBoard.ts:634/646/650/670/673. Auto/Service/Timeout.",
+    "mode": { "val": 0, "name": "auto", "desc": "Auto" },
+    "remaining": 0,
+    "elapsed": 0,
+    "timeout": 0
+  },
+
+  "temps": {
+    "_note": "TemperatureState — State.ts:1803. Periodic temperature snapshot. Client checks data.units (object with val) or numeric fallback.",
+    "units": { "val": 0, "name": "F", "desc": "Fahrenheit" },
+    "air": 78,
+    "solar": 72,
+    "waterSensor1": 78,
+    "waterSensor2": null,
+    "solarSensor1": 72,
+    "bodies": [
+      { "id": 1, "name": "Pool", "circuit": 6, "temp": 78, "setPoint": 86, "isOn": true, "heatMode": { "val": 0 }, "heatStatus": { "val": 0 } }
+    ]
+  },
+
+  "filter": {
+    "_note": "FilterState — State.ts:3726.",
+    "id": 1,
+    "name": "Cartridge",
+    "filterType": { "val": 0, "name": "cartridge" },
+    "psi": 12,
+    "needsCleaning": 0,
+    "isActive": true
+  },
+
+  "virtualCircuit": {
+    "_note": "VirtualCircuitState — State.ts:1983. Implements ICircuitState. Synthetic circuits the controller treats as logical state (e.g. 'anyHeater', 'pool').",
+    "id": 1,
+    "name": "anyHeater",
+    "type": { "val": 0, "name": "virtual" },
+    "isOn": false,
+    "isActive": true
+  },
+
+  "virtualEquipment": {
+    "_note": "VirtualEquipmentManager.getSnapshot() — VirtualEquipmentManager.ts:263. Whole snapshot, not per-item delta. cfgVirtualEquipment.onVirtualEquipmentUpdate() re-renders.",
+    "_shape": "snapshot object — keys vary by virtual-equipment configuration",
+    "items": [],
+    "collisions": [],
+    "lastUpdated": "2026-05-08T14:30:00.000-0500"
+  },
+
+  "logMessage": {
+    "_note": "RS485 packet log entry — webApp.emitToChannel('msgLogger', 'logMessage', msg) Logger.ts:135/192. Client subscribes via msgLogger channel.",
+    "level": "silly",
+    "message": "Bytes: ...",
+    "timestamp": "2026-05-08T14:30:00.123-0500",
+    "label": null,
+    "_shape": "Winston log entry shape; consumer is Message Manager"
+  },
+
+  "rs485Stats": {
+    "_note": "RS485 port statistics — webApp.emitToChannel('rs485PortStats', 'rs485Stats', this.stats) Comms.ts:1199. Client matches data.portId.",
+    "portId": 0,
+    "totalBytes": 1234567,
+    "totalMessages": 12345,
+    "totalErrors": 0,
+    "totalSent": 100,
+    "totalReceived": 1000,
+    "buffer": { "in": 0, "out": 0 }
+  },
+
+  "screenlogicStats": {
+    "_note": "ScreenLogic.ts:426. Client picks .pnl-screenlogicStats and string-coerces booleans.",
+    "connecting": false,
+    "destroyed": false,
+    "connected": true,
+    "lastConnect": "2026-05-08T14:30:00.000-0500",
+    "lastDisconnect": null,
+    "errors": 0
+  },
+
+  "_lifecycle": {
+    "_note": "Socket.IO built-in lifecycle events. No payload schema — surfaced via useConnectionStatus() in M2.",
+    "connect": { "_shape": "Socket — only the socket reference; sock.id available" },
+    "close": { "_shape": "Socket reference" },
+    "connect_error": { "_shape": "string | Error" },
+    "connect_timeout": { "_shape": "number (ms)" },
+    "reconnect": { "_shape": "number (attempt count)" },
+    "reconnect_attempt": { "_shape": "number" },
+    "reconnecting": { "_shape": "number" },
+    "reconnect_failed": { "_shape": "Error" }
+  }
+}
