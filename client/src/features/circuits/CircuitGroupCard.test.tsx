@@ -1,10 +1,18 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { CircuitGroupCard } from './CircuitGroupCard';
+
+vi.mock('sonner', () => ({ toast: { error: vi.fn() } }));
+
+function wrap(node: React.ReactNode) {
+  const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  return render(<QueryClientProvider client={qc}>{node}</QueryClientProvider>);
+}
 
 describe('CircuitGroupCard', () => {
   it('renders the group name and member count', () => {
-    render(
+    wrap(
       <CircuitGroupCard
         data={{
           id: 192,

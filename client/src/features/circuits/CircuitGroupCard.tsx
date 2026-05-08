@@ -1,6 +1,6 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Switch } from '@/components/ui/switch';
-import { noop } from '@/lib/noop';
+import { useCircuitGroupMutation } from '@/lib/mutations';
 import type { CircuitGroup } from '@/lib/schemas';
 
 interface CircuitGroupCardProps {
@@ -9,17 +9,22 @@ interface CircuitGroupCardProps {
 }
 
 // Circuit group — IntelliCenter "macros" that flip multiple circuits
-// at once (e.g. Pool + Cleaner + Light combos). Toggle is a single
-// `setCircuitGroupState` request when wired up in M4.
+// at once (e.g. Pool + Cleaner + Light combos). The setState endpoint
+// accepts the group id directly.
 export function CircuitGroupCard({ data, onToggle }: CircuitGroupCardProps) {
+  const mutation = useCircuitGroupMutation();
   const memberCount = data.circuits?.length ?? 0;
+  const handleToggle = (next: boolean) => {
+    if (onToggle) onToggle(next);
+    else mutation.mutate({ id: data.id, isOn: next });
+  };
   return (
     <Card>
       <CardHeader className="flex flex-row items-center justify-between">
         <CardTitle className="text-sm">{data.name ?? `Group ${data.id}`}</CardTitle>
         <Switch
           checked={data.isOn ?? false}
-          onCheckedChange={onToggle ?? noop}
+          onCheckedChange={handleToggle}
           aria-label={`Toggle ${data.name ?? 'group'}`}
         />
       </CardHeader>
