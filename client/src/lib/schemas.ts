@@ -247,6 +247,7 @@ export const ChemTankSchema = z
     units: EnumRefSchema.optional(),
   })
   .passthrough();
+export type ChemTank = z.infer<typeof ChemTankSchema>;
 
 export const ChemPumpSchema = z
   .object({
@@ -277,6 +278,7 @@ export const ChemicalSubstateSchema = z
     useChlorinator: z.boolean().optional(),
   })
   .passthrough();
+export type ChemicalSubstate = z.infer<typeof ChemicalSubstateSchema>;
 
 export const ChemControllerSchema = z
   .object({
