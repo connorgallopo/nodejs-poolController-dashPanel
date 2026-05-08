@@ -29,6 +29,16 @@ async function putJson(url: string, body: unknown): Promise<unknown> {
   return res.json();
 }
 
+async function deleteJson(url: string, body: unknown): Promise<unknown> {
+  const res = await fetch(`${BASE}${url}`, {
+    method: 'DELETE',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+  if (!res.ok) throw new Error(`${url} ${res.status}`);
+  return res.json();
+}
+
 // /state/all returns the full state tree. Older builds return the controller
 // fields at the root; newer ones nest them under `controller`. Accept both.
 export async function fetchController(): Promise<Controller> {
@@ -83,4 +93,62 @@ export async function setLightTheme(id: number, theme: number): Promise<Circuit>
 // canonical socket broadcast will reconcile the cache afterward.
 export async function cancelDelays(): Promise<unknown> {
   return putJson('/state/cancelDelay', {});
+}
+
+// Config endpoints used by the M5a config panels. Each /config/options/<thing>
+// route returns a fat envelope containing both the editable items and the
+// pickable enum lists (countries, time zones, schedule types, etc) so the UI
+// can render dropdowns without separate calls. The `unknown` typing is on
+// purpose — schemas vary per controller and field-level typing happens inside
+// each panel's Zod schema.
+export async function fetchGeneralOptions(): Promise<unknown> {
+  return getJson('/config/options/general');
+}
+
+export async function putGeneralConfig(values: unknown): Promise<unknown> {
+  return putJson('/config/general', values);
+}
+
+export async function fetchBodyOptions(): Promise<unknown> {
+  return getJson('/config/options/bodies');
+}
+
+export async function putBodyConfig(values: unknown): Promise<unknown> {
+  return putJson('/config/body', values);
+}
+
+export async function fetchHeaterOptions(): Promise<unknown> {
+  return getJson('/config/options/heaters');
+}
+
+export async function putHeaterConfig(values: unknown): Promise<unknown> {
+  return putJson('/config/heater', values);
+}
+
+export async function deleteHeaterConfig(values: unknown): Promise<unknown> {
+  return deleteJson('/config/heater', values);
+}
+
+export async function fetchValveOptions(): Promise<unknown> {
+  return getJson('/config/options/valves');
+}
+
+export async function putValveConfig(values: unknown): Promise<unknown> {
+  return putJson('/config/valve', values);
+}
+
+export async function deleteValveConfig(values: unknown): Promise<unknown> {
+  return deleteJson('/config/valve', values);
+}
+
+export async function fetchScheduleOptions(): Promise<unknown> {
+  return getJson('/config/options/schedules');
+}
+
+export async function putScheduleConfig(values: unknown): Promise<unknown> {
+  return putJson('/config/schedule', values);
+}
+
+export async function deleteScheduleConfig(values: unknown): Promise<unknown> {
+  return deleteJson('/config/schedule', values);
 }
