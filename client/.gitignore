@@ -1,0 +1,11 @@
+# Vitest coverage reports — regenerated locally and in CI.
+coverage/
+
+# Vite/Rollup build outputs.
+dist/
+
+# Locally-installed dependencies fetched by shadcn add. The repo-root
+# package.json is the source of truth for runtime dependencies; this
+# directory only exists because shadcn's CLI requires a package.json
+# alongside components.json to identify the project.
+node_modules/

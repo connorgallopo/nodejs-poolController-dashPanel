@@ -1,0 +1,13 @@
+# Build outputs and reports — generated artifacts, not source.
+client/dist/
+client/coverage/
+dist/
+
+# shadcn-generated primitives. These follow shadcn's own formatting style
+# and are excluded from our lint config too (see client/eslint.config.js).
+# Treat them as generated code: don't format, don't lint.
+client/src/components/ui/
+
+# Vendored third-party code lives under node_modules everywhere.
+node_modules/
+client/node_modules/

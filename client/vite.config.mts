@@ -19,6 +19,10 @@ export default defineConfig({
   ],
   resolve: {
     alias: { '@': path.resolve(__dirname, 'src') },
+    // shadcn installs its own copy of react/react-dom into client/node_modules
+    // when it adds dependencies. Dedupe so vitest, vite-dev, and the build
+    // all resolve a single React instance from the repo root.
+    dedupe: ['react', 'react-dom', 'react/jsx-runtime', 'react/jsx-dev-runtime'],
   },
   server: {
     port: 5173,

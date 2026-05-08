@@ -1,0 +1,102 @@
+/*
+ * shadcn/ui CSS variable layer.
+ *
+ * shadcn primitives reference Tailwind utilities like `bg-primary`,
+ * `text-foreground`, and `border-input` that resolve to a specific set of
+ * CSS variables (background, foreground, primary, card, etc). Our existing
+ * tokens.css uses a different naming convention (--bg, --fg, --muted-fg,
+ * etc), so this file declares the shadcn-flavored variables alongside ours
+ * and wires them into the Tailwind v4 @theme so utility classes resolve.
+ *
+ * This file is imported AFTER tokens.css from tokens.css itself, so any
+ * variable that already exists in tokens.css wins. The two sets do not
+ * currently overlap, but the import order keeps our intent explicit.
+ */
+
+:root {
+  --background: 255 255 255;
+  --foreground: 24 24 27;
+  --card: 255 255 255;
+  --card-foreground: 24 24 27;
+  --popover: 255 255 255;
+  --popover-foreground: 24 24 27;
+  --secondary: 244 244 245;
+  --secondary-foreground: 24 24 27;
+  --destructive: 220 38 38;
+  --destructive-foreground: 250 250 250;
+  --input: 228 228 231;
+  --ring: 24 24 27;
+  --chart-1: 234 88 12;
+  --chart-2: 6 182 212;
+  --chart-3: 14 165 233;
+  --chart-4: 22 163 74;
+  --chart-5: 217 70 239;
+  --sidebar: 250 250 250;
+  --sidebar-foreground: 24 24 27;
+  --sidebar-primary: 14 165 233;
+  --sidebar-primary-foreground: 255 255 255;
+  --sidebar-accent: 244 244 245;
+  --sidebar-accent-foreground: 24 24 27;
+  --sidebar-border: 228 228 231;
+  --sidebar-ring: 24 24 27;
+}
+
+[data-theme='dark'] {
+  --background: 9 9 11;
+  --foreground: 250 250 250;
+  --card: 24 24 27;
+  --card-foreground: 250 250 250;
+  --popover: 24 24 27;
+  --popover-foreground: 250 250 250;
+  --secondary: 39 39 42;
+  --secondary-foreground: 250 250 250;
+  --destructive: 248 113 113;
+  --destructive-foreground: 9 9 11;
+  --input: 39 39 42;
+  --ring: 244 244 245;
+  --chart-1: 251 146 60;
+  --chart-2: 34 211 238;
+  --chart-3: 56 189 248;
+  --chart-4: 34 197 94;
+  --chart-5: 232 121 249;
+  --sidebar: 24 24 27;
+  --sidebar-foreground: 250 250 250;
+  --sidebar-primary: 56 189 248;
+  --sidebar-primary-foreground: 9 9 11;
+  --sidebar-accent: 39 39 42;
+  --sidebar-accent-foreground: 250 250 250;
+  --sidebar-border: 39 39 42;
+  --sidebar-ring: 244 244 245;
+}
+
+@theme {
+  --color-background: rgb(var(--background) / <alpha-value>);
+  --color-foreground: rgb(var(--foreground) / <alpha-value>);
+  --color-card: rgb(var(--card) / <alpha-value>);
+  --color-card-foreground: rgb(var(--card-foreground) / <alpha-value>);
+  --color-popover: rgb(var(--popover) / <alpha-value>);
+  --color-popover-foreground: rgb(var(--popover-foreground) / <alpha-value>);
+  --color-secondary: rgb(var(--secondary) / <alpha-value>);
+  --color-secondary-foreground: rgb(var(--secondary-foreground) / <alpha-value>);
+  --color-destructive: rgb(var(--destructive) / <alpha-value>);
+  --color-destructive-foreground: rgb(var(--destructive-foreground) / <alpha-value>);
+  --color-input: rgb(var(--input) / <alpha-value>);
+  --color-ring: rgb(var(--ring) / <alpha-value>);
+  --color-chart-1: rgb(var(--chart-1) / <alpha-value>);
+  --color-chart-2: rgb(var(--chart-2) / <alpha-value>);
+  --color-chart-3: rgb(var(--chart-3) / <alpha-value>);
+  --color-chart-4: rgb(var(--chart-4) / <alpha-value>);
+  --color-chart-5: rgb(var(--chart-5) / <alpha-value>);
+  --color-sidebar: rgb(var(--sidebar) / <alpha-value>);
+  --color-sidebar-foreground: rgb(var(--sidebar-foreground) / <alpha-value>);
+  --color-sidebar-primary: rgb(var(--sidebar-primary) / <alpha-value>);
+  --color-sidebar-primary-foreground: rgb(var(--sidebar-primary-foreground) / <alpha-value>);
+  --color-sidebar-accent: rgb(var(--sidebar-accent) / <alpha-value>);
+  --color-sidebar-accent-foreground: rgb(var(--sidebar-accent-foreground) / <alpha-value>);
+  --color-sidebar-border: rgb(var(--sidebar-border) / <alpha-value>);
+  --color-sidebar-ring: rgb(var(--sidebar-ring) / <alpha-value>);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
