@@ -1,7 +1,7 @@
-import { defineConfig } from 'vite';
+import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
-import path from 'node:path';
+import * as path from 'node:path';
 import { visualizer } from 'rollup-plugin-visualizer';
 
 const ReactCompilerConfig = { target: '19' };
