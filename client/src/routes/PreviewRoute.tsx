@@ -1,23 +1,23 @@
 import { useEffect, useState } from 'react';
-import { getSocket } from '@/lib/socket';
+import { useSocket } from '@/lib/socketProvider';
 
 interface ControllerPayload {
   name?: string;
 }
 
 export function PreviewRoute() {
+  const socket = useSocket();
   const [name, setName] = useState<string>('connecting…');
 
   useEffect(() => {
-    const s = getSocket();
     const onController = (data: ControllerPayload) => {
       setName(data.name ?? 'unknown');
     };
-    s.on('controller', onController);
+    socket.on('controller', onController);
     return () => {
-      s.off('controller', onController);
+      socket.off('controller', onController);
     };
-  }, []);
+  }, [socket]);
 
   return (
     <div className="p-6">
