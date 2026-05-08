@@ -100,5 +100,19 @@
   "engines": {
     "npm": ">=8.0.0",
     "node": ">=20.0.0"
-  }
+  },
+  "size-limit": [
+    {
+      "name": "dashboard initial",
+      "path": "client/dist/assets/dashboard-*.js",
+      "limit": "200 KB",
+      "gzip": true
+    },
+    {
+      "name": "message manager initial",
+      "path": "client/dist/assets/messageManager-*.js",
+      "limit": "250 KB",
+      "gzip": true
+    }
+  ]
 }
