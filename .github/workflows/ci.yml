@@ -1,0 +1,26 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches:
+      - feature/react-modernization
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.13'
+          cache: 'npm'
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npx tsc -p tsconfig.json --noEmit
+      - run: npx tsc -p client/tsconfig.json --noEmit
+      - run: npm run test:client:run
+      - run: npm run build
+      - run: npm run verify:compiler
+      - run: npm run size
