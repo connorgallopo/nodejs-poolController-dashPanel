@@ -4,6 +4,7 @@ import { BodiesConfigPanel } from '@/features/config/BodiesConfigPanel';
 import { HeatersConfigPanel } from '@/features/config/HeatersConfigPanel';
 import { ValvesConfigPanel } from '@/features/config/ValvesConfigPanel';
 import { SchedulesConfigPanel } from '@/features/config/SchedulesConfigPanel';
+import { ChemistryConfigPanel } from '@/features/config/ChemistryConfigPanel';
 
 // Configuration sheet body. The trigger lives in <AppHeader>; this component
 // just renders the tab strip and the active panel. Each panel owns its own
@@ -18,6 +19,7 @@ export function ConfigRoute() {
         <TabsTrigger value="heaters">Heaters</TabsTrigger>
         <TabsTrigger value="valves">Valves</TabsTrigger>
         <TabsTrigger value="schedules">Schedules</TabsTrigger>
+        <TabsTrigger value="chemistry">Chemistry</TabsTrigger>
       </TabsList>
       <TabsContent value="general" className="space-y-4 pt-2">
         <GeneralConfigPanel />
@@ -33,6 +35,9 @@ export function ConfigRoute() {
       </TabsContent>
       <TabsContent value="schedules" className="space-y-4 pt-2">
         <SchedulesConfigPanel />
+      </TabsContent>
+      <TabsContent value="chemistry" className="space-y-4 pt-2">
+        <ChemistryConfigPanel />
       </TabsContent>
     </Tabs>
   );

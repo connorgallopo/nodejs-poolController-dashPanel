@@ -152,3 +152,44 @@ export async function putScheduleConfig(values: unknown): Promise<unknown> {
 export async function deleteScheduleConfig(values: unknown): Promise<unknown> {
   return deleteJson('/config/schedule', values);
 }
+
+// Chemistry config — chlorinators, IntelliChem/REM controllers, and chem
+// dosers each have their own /config/options/<thing> endpoints (see
+// scripts/config/chemistry.js). They share a single Chemistry tab in the
+// React UI but live in separate sub-tabs because the legacy widgets/payload
+// shapes diverge sharply per sub-system.
+export async function fetchChlorinatorOptions(): Promise<unknown> {
+  return getJson('/config/options/chlorinators');
+}
+
+export async function putChlorinatorConfig(values: unknown): Promise<unknown> {
+  return putJson('/config/chlorinator', values);
+}
+
+export async function deleteChlorinatorConfig(values: unknown): Promise<unknown> {
+  return deleteJson('/config/chlorinator', values);
+}
+
+export async function fetchChemControllerOptions(): Promise<unknown> {
+  return getJson('/config/options/chemControllers');
+}
+
+export async function putChemControllerConfig(values: unknown): Promise<unknown> {
+  return putJson('/config/chemController', values);
+}
+
+export async function deleteChemControllerConfig(values: unknown): Promise<unknown> {
+  return deleteJson('/config/chemController', values);
+}
+
+export async function fetchChemDoserOptions(): Promise<unknown> {
+  return getJson('/config/options/chemDosers');
+}
+
+export async function putChemDoserConfig(values: unknown): Promise<unknown> {
+  return putJson('/config/chemDoser', values);
+}
+
+export async function deleteChemDoserConfig(values: unknown): Promise<unknown> {
+  return deleteJson('/config/chemDoser', values);
+}
