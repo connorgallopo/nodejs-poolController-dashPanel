@@ -164,6 +164,17 @@ export class HttpServer extends ProtoServer {
             this.app.use('/scripts', express.static(path.join(process.cwd(), '/scripts/'), { maxAge: 0 }));
             this.app.use('/themes', express.static(path.join(process.cwd(), '/themes/'), { maxAge: '1d' }));
             this.app.use('/icons', express.static(path.join(process.cwd(), '/themes/icons'), { maxAge: '1d' }));
+            this.app.use(
+                '/preview/dashboard',
+                express.static(path.join(process.cwd(), 'client/dist'), { index: 'index.html', maxAge: 0 }),
+            );
+            this.app.use(
+                '/preview/messageManager',
+                express.static(path.join(process.cwd(), 'client/dist'), {
+                    index: 'messageManager.html',
+                    maxAge: 0,
+                }),
+            );
             RelayRoute.initRoutes(this.app);
             SecurityRoute.initRoutes(this.app);
             ConfigRoute.initRoutes(this.app);
@@ -333,6 +344,17 @@ export class HttpsServer extends HttpServer {
             this.app.use('/scripts', express.static(path.join(process.cwd(), '/scripts/'), { maxAge: 0 }));
             this.app.use('/themes', express.static(path.join(process.cwd(), '/themes/'), { maxAge: '1d' }));
             this.app.use('/icons', express.static(path.join(process.cwd(), '/themes/icons'), { maxAge: '1d' }));
+            this.app.use(
+                '/preview/dashboard',
+                express.static(path.join(process.cwd(), 'client/dist'), { index: 'index.html', maxAge: 0 }),
+            );
+            this.app.use(
+                '/preview/messageManager',
+                express.static(path.join(process.cwd(), 'client/dist'), {
+                    index: 'messageManager.html',
+                    maxAge: 0,
+                }),
+            );
             RelayRoute.initRoutes(this.app);
             SecurityRoute.initRoutes(this.app);
             ConfigRoute.initRoutes(this.app);
