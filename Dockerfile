@@ -37,8 +37,6 @@ COPY --chown=node:node --from=build /app/defaultConfig.json ./defaultConfig.json
 COPY --chown=node:node --from=build /app/config.json ./config.json
 COPY --chown=node:node --from=build /app/README.md ./README.md
 COPY --chown=node:node --from=build /app/themes ./themes
-COPY --chown=node:node --from=build /app/pages ./pages
-COPY --chown=node:node --from=build /app/scripts ./scripts
 COPY --chown=node:node --from=build /app/client/dist ./client/dist
 COPY --chown=node:node --from=build /app/server/messages/docs ./server/messages/docs
 
