@@ -130,7 +130,13 @@ export class HttpServer extends ProtoServer {
                     next();
                 }
             });
-            this.app.use(express.static(path.join(process.cwd(), 'pages'), { maxAge: '1d' }));
+            this.app.use(express.static(path.join(process.cwd(), 'client/dist'), { maxAge: '1d' }));
+            this.app.get('/', (_req, res) =>
+                res.sendFile(path.join(process.cwd(), 'client/dist/index.html')),
+            );
+            this.app.get('/messageManager', (_req, res) =>
+                res.sendFile(path.join(process.cwd(), 'client/dist/messageManager.html')),
+            );
             this.app.use(express.json());
             // Put in a custom replacer so that we can send error messages to the client.  If we don't do this the base properties of Error
             // are omitted from the output.
@@ -152,29 +158,8 @@ export class HttpServer extends ProtoServer {
                 logger.info('Server is now listening on %s:%s - %s:%s', cfg.ip, cfg.port, self.ip(), self.httpPort());
             });
             this.app.use('/socket.io-client', express.static(path.join(process.cwd(), '/node_modules/socket.io-client/dist/'), { maxAge: '60d' }));
-            this.app.use('/jquery', express.static(path.join(process.cwd(), '/node_modules/jquery/'), { maxAge: '60d' }));
-            this.app.use('/jquery-ui', express.static(path.join(process.cwd(), '/node_modules/jquery-ui-dist/'), { maxAge: '60d' }));
-            this.app.use('/jquery-ui-touch-punch', express.static(path.join(process.cwd(), '/node_modules/jquery-ui-touch-punch-c/'), { maxAge: '60d' }));
             this.app.use('/font-awesome', express.static(path.join(process.cwd(), '/node_modules/@fortawesome/fontawesome-free/'), { maxAge: '60d' }));
-            // Do not aggressively cache app scripts; we ship updates by replacing files in-place.
-            this.app.use('/scripts', (req, res, next) => {
-                res.setHeader('Cache-Control', 'no-store');
-                next();
-            });
-            this.app.use('/scripts', express.static(path.join(process.cwd(), '/scripts/'), { maxAge: 0 }));
-            this.app.use('/themes', express.static(path.join(process.cwd(), '/themes/'), { maxAge: '1d' }));
             this.app.use('/icons', express.static(path.join(process.cwd(), '/themes/icons'), { maxAge: '1d' }));
-            this.app.use(
-                '/preview/dashboard',
-                express.static(path.join(process.cwd(), 'client/dist'), { index: 'index.html', maxAge: 0 }),
-            );
-            this.app.use(
-                '/preview/messageManager',
-                express.static(path.join(process.cwd(), 'client/dist'), {
-                    index: 'messageManager.html',
-                    maxAge: 0,
-                }),
-            );
             RelayRoute.initRoutes(this.app);
             SecurityRoute.initRoutes(this.app);
             ConfigRoute.initRoutes(this.app);
@@ -291,7 +276,13 @@ export class HttpsServer extends HttpServer {
             }
             this.server = https.createServer(opts, this.app);
 
-	    this.app.use(express.static(path.join(process.cwd(), 'pages'), { maxAge: '1d' }));
+	    this.app.use(express.static(path.join(process.cwd(), 'client/dist'), { maxAge: '1d' }));
+            this.app.get('/', (_req, res) =>
+                res.sendFile(path.join(process.cwd(), 'client/dist/index.html')),
+            );
+            this.app.get('/messageManager', (_req, res) =>
+                res.sendFile(path.join(process.cwd(), 'client/dist/messageManager.html')),
+            );
             this.app.use(express.json());
             this.app.use((req, res, next) => {
                 res.header('Access-Control-Allow-Origin', '*');
@@ -332,29 +323,8 @@ export class HttpsServer extends HttpServer {
 	    this.initSockets();
 	    let serlf = this;
 	    this.app.use('/socket.io-client', express.static(path.join(process.cwd(), '/node_modules/socket.io-client/dist/'), { maxAge: '60d' }));
-            this.app.use('/jquery', express.static(path.join(process.cwd(), '/node_modules/jquery/'), { maxAge: '60d' }));
-            this.app.use('/jquery-ui', express.static(path.join(process.cwd(), '/node_modules/jquery-ui-dist/'), { maxAge: '60d' }));
-            this.app.use('/jquery-ui-touch-punch', express.static(path.join(process.cwd(), '/node_modules/jquery-ui-touch-punch-c/'), { maxAge: '60d' }));
             this.app.use('/font-awesome', express.static(path.join(process.cwd(), '/node_modules/@fortawesome/fontawesome-free/'), { maxAge: '60d' }));
-            // Do not aggressively cache app scripts; we ship updates by replacing files in-place.
-            this.app.use('/scripts', (req, res, next) => {
-                res.setHeader('Cache-Control', 'no-store');
-                next();
-            });
-            this.app.use('/scripts', express.static(path.join(process.cwd(), '/scripts/'), { maxAge: 0 }));
-            this.app.use('/themes', express.static(path.join(process.cwd(), '/themes/'), { maxAge: '1d' }));
             this.app.use('/icons', express.static(path.join(process.cwd(), '/themes/icons'), { maxAge: '1d' }));
-            this.app.use(
-                '/preview/dashboard',
-                express.static(path.join(process.cwd(), 'client/dist'), { index: 'index.html', maxAge: 0 }),
-            );
-            this.app.use(
-                '/preview/messageManager',
-                express.static(path.join(process.cwd(), 'client/dist'), {
-                    index: 'messageManager.html',
-                    maxAge: 0,
-                }),
-            );
             RelayRoute.initRoutes(this.app);
             SecurityRoute.initRoutes(this.app);
             ConfigRoute.initRoutes(this.app);
